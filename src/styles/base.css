@@ -1,0 +1,99 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--carbon);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-stretch: var(--title-stretch);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  margin: 0;
+}
+p, figure, blockquote, dl, dd { margin: 0; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--ketchup); outline-offset: 4px; border-radius: 2px; }
+.menu :focus-visible, .footer :focus-visible { outline-color: var(--mostaza); }
+
+.skip {
+  position: fixed; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--carbon); color: var(--hueso); padding: 0.6rem 1rem; font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.mono { font-family: var(--font-mono); }
+.eyebrow {
+  font-family: var(--font-mono); font-size: var(--fs-mono);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gris-texto);
+  margin-bottom: 1rem;
+}
+.h2 { font-size: var(--fs-h2); }
+.lead { font-size: var(--fs-lead); color: var(--gris-texto); max-width: 38ch; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0 1.4rem;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em;
+  text-decoration: none; border-radius: 999px; border: 1.5px solid transparent;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--small { min-height: 40px; padding: 0 1.1rem; font-size: 0.9rem; }
+.btn--mostaza { background: var(--mostaza); color: var(--carbon); }
+.btn--mostaza:hover { background: var(--carbon); color: var(--hueso); }
+.btn--carbon { background: var(--carbon); color: var(--hueso); }
+.btn--carbon:hover { background: var(--ketchup); }
+.btn--outline { border-color: var(--carbon); color: var(--carbon); }
+.btn--outline:hover { background: var(--carbon); color: var(--hueso); }
+.btn__meta { font-size: 0.75rem; opacity: 0.75; font-weight: 400; }
+
+.link { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link:hover { color: var(--ketchup); }
+
+.badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--ketchup); color: var(--hueso); padding: 0.25rem 0.6rem; border-radius: 999px;
+}
+.badge--carbon { background: var(--carbon); color: var(--mostaza); }
+
+/* Logo */
+.logo { display: block; height: 26px; width: auto; overflow: visible; }
+.logo__type { font-family: var(--font-title); font-weight: 900; font-stretch: var(--title-stretch); font-size: 60px; }
+.logo__base { fill: currentColor; }
+.logo__fill { fill: var(--mostaza); transform-box: fill-box; transform-origin: left; transform: scaleX(0); }
+.logo__mark { fill: var(--logo-cut, var(--crema)); } /* "corte" del color del fondo */
+
+/* Preloader */
+.preloader {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-content: center; justify-items: center; gap: 1rem;
+  background: var(--video-bg), var(--crema);
+  transition: opacity 0.8s var(--ease), visibility 0.8s;
+}
+.preloader .logo { height: auto; width: min(62vw, 340px); color: var(--carbon); }
+.preloader .logo__fill { transform: scaleX(var(--p, 0)); transition: transform 0.2s linear; }
+.preloader .logo { --logo-cut: #ebe2cb; }
+.preloader__pct { font-size: var(--fs-mono); color: var(--gris-texto); letter-spacing: 0.1em; }
+.no-js .preloader, .is-loaded .preloader { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
